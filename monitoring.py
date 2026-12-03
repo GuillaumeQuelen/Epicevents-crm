@@ -13,7 +13,8 @@ def init_sentry() -> None:
     if dsn:
         # No personal-data option: by default Sentry does not send IP addresses or user data.
         # (sentry-sdk 3 removed the send_default_pii option shown in older tutorials.)
-        sentry_sdk.init(dsn=dsn, include_local_variables=False)
+        sentry_sdk.init(dsn=dsn, data_collection={"stack_frame_variables": {"mode": "denylist"}},
+        )
 
 
 def log_action(message: str, **details) -> None:
